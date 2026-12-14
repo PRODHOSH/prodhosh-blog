@@ -8,6 +8,7 @@ import { tagSlug } from "../../lib/utils";
 import styles from "../../styles/Blog.module.css";
 
 const PAGE_SIZE = 9;
+const TOPICS_SHOWN = 7;
 
 export async function getStaticProps() {
   const allPosts = await getSortedPostsData();
@@ -20,6 +21,7 @@ export default function BlogIndex({ allPosts, allTags }) {
   const [activeTag, setActiveTag] = useState("all");
   const [query, setQuery] = useState("");
   const [visible, setVisible] = useState(PAGE_SIZE);
+  const [allTopics, setAllTopics] = useState(false);
   const ready = useRef(false);
 
   // Restore filters from the URL once, so filtered views are shareable.
@@ -49,6 +51,15 @@ export default function BlogIndex({ allPosts, allTags }) {
   }, [allPosts, activeTag, query]);
 
   useEffect(() => setVisible(PAGE_SIZE), [activeTag, query]);
+
+  // Show only the most-used topics up front; the active one is always visible.
+  const shownTags = useMemo(() => {
+    if (allTopics) return allTags;
+    const top = allTags.slice(0, TOPICS_SHOWN);
+    const active = allTags.find((t) => t.slug === activeTag);
+    return active && !top.includes(active) ? [...top, active] : top;
+  }, [allTags, allTopics, activeTag]);
+  const hiddenCount = allTags.length - shownTags.length;
 
   return (
     <>
@@ -114,7 +125,7 @@ export default function BlogIndex({ allPosts, allTags }) {
             <button className={`chip ${activeTag === "all" ? "active" : ""}`} onClick={() => setActiveTag("all")}>
               All
             </button>
-            {allTags.map((t) => (
+            {shownTags.map((t) => (
               <button
                 key={t.slug}
                 className={`chip ${activeTag === t.slug ? "active" : ""}`}
@@ -123,6 +134,11 @@ export default function BlogIndex({ allPosts, allTags }) {
                 {t.name}
               </button>
             ))}
+            {(hiddenCount > 0 || allTopics) && allTags.length > TOPICS_SHOWN && (
+              <button className="chip" onClick={() => setAllTopics((v) => !v)} aria-expanded={allTopics}>
+                {allTopics ? "Show fewer" : `+${hiddenCount} more`}
+              </button>
+            )}
           </div>
         </div>
 

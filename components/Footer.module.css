@@ -2,12 +2,12 @@
   margin-top: clamp(48px, 7vw, 88px);
   border-top: 1px solid var(--line);
   background: var(--surface);
-  padding-top: clamp(40px, 6vw, 72px);
+  padding-top: clamp(32px, 5vw, 64px);
 }
 
 .grid {
   display: grid;
-  grid-template-columns: 1.6fr 1fr 1fr;
+  grid-template-columns: 1.9fr 1fr 1fr;
   gap: 40px;
 }
 
@@ -38,11 +38,42 @@
   font-size: 15px;
 }
 
+.follow {
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+  margin-top: 28px;
+}
+.followImg {
+  width: auto;
+  height: 200px;
+  flex: none;
+}
+/* The fingertip sits ~23% down the image: line the icon row up with it. */
+.followBody {
+  margin-top: -10px;
+}
+@media (min-width: 1100px) {
+  .followBody .socials {
+    flex-wrap: nowrap;
+  }
+}
+.followTitle {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: 26px;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.followAccent {
+  color: var(--accent-ink);
+  letter-spacing: -0.01em;
+}
 .socials {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 20px;
+  margin-top: 8px;
 }
 .socialIcon {
   width: 40px;
@@ -86,6 +117,7 @@
 }
 
 .bottom {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -96,6 +128,16 @@
   font-size: 14px;
   color: var(--mute);
 }
+.sitting {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  width: clamp(200px, 26vw, 330px);
+  height: auto;
+  margin-bottom: -2px;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 14px rgba(11, 11, 11, 0.12));
+}
 .bottom a:hover {
   color: var(--accent-ink);
 }
@@ -104,6 +146,12 @@
 }
 
 @media (max-width: 720px) {
+  .sitting {
+    width: 200px;
+  }
+  .bottom {
+    padding-top: 40px;
+  }
   .grid {
     grid-template-columns: 1fr 1fr;
   }

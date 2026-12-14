@@ -14,20 +14,36 @@ export default function Footer() {
             <span>prodhosh<span className={styles.slash}>/blogs</span></span>
           </Link>
           <p className={styles.blurb}>{SITE.tagline}. Written and built by {SITE.author.name}.</p>
-          <div className={styles.socials}>
-            {socials.map((s) => (
-              <a
-                key={s.name}
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.socialIcon}
-                aria-label={s.name}
-                title={s.name}
-              >
-                {s.icon}
-              </a>
-            ))}
+          <div className={styles.follow}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/img/follow-dev.webp"
+              alt="Clay-style Prodhosh winking and pointing at the social links"
+              width="602"
+              height="900"
+              loading="lazy"
+              className={styles.followImg}
+            />
+            <div className={styles.followBody}>
+              <p className={styles.followTitle}>
+                Follow <span className={`serif ${styles.followAccent}`}>me</span>
+              </p>
+              <div className={styles.socials}>
+                {socials.map((s) => (
+                  <a
+                    key={s.name}
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.socialIcon}
+                    aria-label={s.name}
+                    title={s.name}
+                  >
+                    {s.icon}
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
 
@@ -53,6 +69,15 @@ export default function Footer() {
       </div>
 
       <div className={`container ${styles.bottom}`}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/img/sit-dev.webp"
+          alt=""
+          width="900"
+          height="687"
+          loading="lazy"
+          className={styles.sitting}
+        />
         <span>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</span>
         <span>
           Made with <span className={styles.heart}>♥</span> by{" "}

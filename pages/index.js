@@ -1,14 +1,13 @@
 import Link from "next/link";
 import SEO, { personLd, websiteLd } from "../components/SEO";
 import BlogCard from "../components/BlogCard";
-import HeroArt from "../components/HeroArt";
 import { getAllTags, getSortedPostsData } from "../lib/posts";
 import { SITE, absUrl, ids } from "../lib/site";
 import styles from "../styles/Home.module.css";
 
 export async function getStaticProps() {
   const allPosts = await getSortedPostsData();
-  const tags = (await getAllTags(allPosts)).slice(0, 12);
+  const tags = (await getAllTags(allPosts)).slice(0, 8);
   return { props: { allPosts: allPosts.slice(0, 12), total: allPosts.length, tags }, revalidate: 300 };
 }
 
@@ -53,36 +52,34 @@ export default function Home({ allPosts, total, tags }) {
       />
 
       <section className={`container ${styles.hero}`}>
-        <div className={styles.heroText}>
-          <p className={styles.eyebrow}>The blog of Prodhosh VS</p>
-          <h1 className={styles.heroTitle}>
-            Thoughts on tech, <span className={`serif ${styles.accent}`}>AI &amp; building things.</span>
-          </h1>
-          <p className={styles.heroSub}>
-            Full stack development, artificial intelligence, open-source — and the honest story of shipping real-world
-            software.
-          </p>
-          <div className={styles.cta}>
-            <Link href="/blog" className="main-button">
-              Read the articles
-            </Link>
-            <Link href="/subscribe" className="ghost-button">
-              Subscribe
-            </Link>
-          </div>
-          <dl className={styles.stats}>
-            <div>
-              <dt>Articles</dt>
-              <dd>{total}</dd>
-            </div>
-            <div>
-              <dt>Topics</dt>
-              <dd>{tags.length}</dd>
-            </div>
-          </dl>
-        </div>
+        <h1 className={styles.heroTitle}>
+          <span className={styles.heroKicker}>Tech, AI &amp;</span>
+          <span className={styles.heroBig}>
+            building <span className={`serif ${styles.accent}`}>things.</span>
+          </span>
+        </h1>
         <div className={styles.heroArt}>
-          <HeroArt />
+          <span className={styles.disc} aria-hidden="true" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/img/hero-dev.webp"
+            alt="A clay-style illustration of Prodhosh coding on a MacBook with AirPods in and sneakers on"
+            width="1400"
+            height="1003"
+            fetchpriority="high"
+            className={styles.heroImg}
+          />
+        </div>
+        <p className={styles.heroSub}>
+          Full stack development, artificial intelligence, open source, and the honest story of shipping real software.
+        </p>
+        <div className={styles.cta}>
+          <Link href="/blog" className="main-button">
+            Read the articles
+          </Link>
+          <Link href="/subscribe" className="ghost-button">
+            Subscribe
+          </Link>
         </div>
       </section>
 

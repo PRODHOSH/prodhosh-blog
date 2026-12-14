@@ -54,7 +54,7 @@ So I built ProdhoshBlogs. It sits at `blog.prodhosh.me` right next to my portfol
 
 ---
 
-## What I built
+## What's in it
 
 ### Reading experience
 
@@ -64,7 +64,7 @@ So I built ProdhoshBlogs. It sits at `blog.prodhosh.me` right next to my portfol
 - **RSS feed** (`/feed.xml`), sitemap with image entries, and a custom 404.
 - Fully responsive. Tables and code scroll inside their own box, topic chips scroll sideways, and the menu is a full-screen drawer on phones.
 
-- **Clay illustrations everywhere.** Every cover and diagram is a handmade-clay style image of the same little character, so the whole blog looks like one set. The home hero and the footer have him too.
+- **One little clay guy.** Every cover and diagram is the same clay character doing something dumb in a different scene. He also sits in the home hero and the footer.
 
 ### SEO and sharing
 
@@ -77,7 +77,7 @@ Every page gets its own canonical URL, Open Graph and Twitter tags, and JSON-LD 
 - **Editor** with formatting toolbar, live split preview that uses the exact same pipeline as the public site, auto-slug, tag chips, cover image, featured flag, publish scheduling, SEO panel, Ctrl+S, autosave to the browser and an unsaved-changes warning.
 - **Media library.** Drag, drop or paste images. They are resized and compressed in the browser, then stored in Postgres and served from `/media/...` with long-lived caching. No extra storage account needed.
 
-Publishing revalidates the affected pages immediately, so a post is live the moment you press Publish.
+Hitting Publish refreshes the affected pages straight away, so the post is live right then.
 
 ---
 

@@ -127,6 +127,14 @@
 }
 
 @media (max-width: 760px) {
+  /* backdrop-filter turns the header into the containing block for the fixed
+     menu, shrinking it to header height. Drop it on phones so the drawer
+     covers the whole screen. */
+  .header {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--bg);
+  }
   .burger {
     display: inline-flex;
   }

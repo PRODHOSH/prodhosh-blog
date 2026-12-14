@@ -4,6 +4,8 @@
 
 <p><em>My corner of the internet.</em></p>
 
+<img src="./public/img/hero-dev.webp" alt="Clay-style Prodhosh coding on a MacBook" width="520" />
+
 <p>
   <img src="https://img.shields.io/badge/Next.js-14-000000?style=flat-square&logo=next.js&logoColor=white" />
   <img src="https://img.shields.io/badge/PostgreSQL-Neon-00E5BF?style=flat-square&logo=postgresql&logoColor=white" />
@@ -24,6 +26,8 @@
 
 ## Why I built this
 
+<img align="right" src="./public/img/follow-dev.webp" alt="Clay-style Prodhosh pointing" width="150" />
+
 I have been active on Medium and a few other writing platforms for a while now. Over time I realized two things.
 
 First, I actually have a lot to share. Things I built, bugs I spent hours on, concepts I finally understood after weeks of confusion, tools that changed how I work. The kind of stuff that would have saved me time if someone had written it down clearly. So I started writing it down.
@@ -38,7 +42,11 @@ So I built ProdhoshBlogs. It sits at `blog.prodhosh.me` right next to my portfol
 
 <div align="center">
 
+**Home**
+
 ![Home](./public/screenshots/home.png)
+
+**Articles**
 
 ![Blog](./public/screenshots/blog.png)
 
@@ -55,6 +63,8 @@ So I built ProdhoshBlogs. It sits at `blog.prodhosh.me` right next to my portfol
 - **Post pages** with a sticky table of contents, reading progress bar, heading anchors, syntax-highlighted code blocks with copy buttons, share bar (copy link, X, LinkedIn, WhatsApp, Reddit, native share) and optional Giscus comments.
 - **RSS feed** (`/feed.xml`), sitemap with image entries, and a custom 404.
 - Fully responsive. Tables and code scroll inside their own box, topic chips scroll sideways, and the menu is a full-screen drawer on phones.
+
+- **Clay illustrations everywhere.** Every cover and diagram is a handmade-clay style image of the same little character, so the whole blog looks like one set. The home hero and the footer have him too.
 
 ### SEO and sharing
 
@@ -100,6 +110,12 @@ npm run dev
 ## Design
 
 The blog shares its palette with [prodhosh.me](https://prodhosh.me) (warm peach, ink black and orange) and its type system with [links.prodhosh.me](https://links.prodhosh.me), so the three sites feel like one place.
+
+<div align="center">
+
+<img src="./public/img/sit-dev.webp" alt="Clay-style Prodhosh sitting with a laptop" width="300" />
+
+</div>
 
 ---
 

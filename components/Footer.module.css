@@ -1,8 +1,8 @@
 .footer {
-  margin-top: clamp(48px, 7vw, 88px);
+  margin-top: clamp(56px, 8vw, 104px);
   border-top: 1px solid var(--line);
   background: var(--surface);
-  padding-top: clamp(32px, 5vw, 64px);
+  padding-top: clamp(36px, 5vw, 64px);
 }
 
 .grid {
@@ -11,6 +11,7 @@
   gap: 40px;
 }
 
+/* ---------- Brand ---------- */
 .logo {
   display: inline-flex;
   align-items: center;
@@ -30,7 +31,6 @@
   font-weight: 400;
   font-size: 1.12em;
 }
-
 .blurb {
   margin-top: 14px;
   max-width: 34ch;
@@ -38,30 +38,29 @@
   font-size: 15px;
 }
 
+/* ---------- Follow me ---------- */
 .follow {
   display: flex;
   align-items: flex-start;
   gap: 2px;
-  margin-top: 52px;
+  margin-top: 48px;
 }
-.followImg {
-  width: auto;
-  height: 200px;
+.followArt {
   flex: none;
 }
-/* The fingertip sits ~14% down the image: line the icon row up with it. */
-.followBody {
-  margin-top: -28px;
+.followImg {
+  display: block;
+  width: auto;
+  height: 200px;
 }
-@media (min-width: 1100px) {
-  .followBody .socials {
-    flex-wrap: nowrap;
-  }
+/* The fingertip sits ~16% down the image: the icon row's centre lines up with it. */
+.followBody {
+  margin-top: -30px;
 }
 .followTitle {
   font-family: var(--f-display);
   font-weight: 800;
-  font-size: 26px;
+  font-size: 28px;
   letter-spacing: -0.04em;
   line-height: 1;
 }
@@ -73,18 +72,19 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 8px;
+  margin-top: 10px;
 }
 .socialIcon {
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   border-radius: var(--r-m);
   border: 1px solid var(--line);
+  background: var(--bg);
   color: var(--text-2);
-  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.25s var(--ease);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
 .socialIcon:hover {
   background: var(--accent);
@@ -92,6 +92,7 @@
   color: var(--on-accent);
 }
 
+/* ---------- Link columns ---------- */
 .col {
   display: flex;
   flex-direction: column;
@@ -116,13 +117,14 @@
   margin-bottom: 4px;
 }
 
+/* ---------- Bottom bar ---------- */
 .bottom {
   position: relative;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 8px 24px;
-  margin-top: clamp(32px, 5vw, 56px);
+  margin-top: clamp(48px, 7vw, 96px);
   padding-block: 22px;
   border-top: 1px solid var(--line);
   font-size: 14px;
@@ -132,7 +134,7 @@
   position: absolute;
   right: 0;
   bottom: 100%;
-  width: clamp(200px, 26vw, 330px);
+  width: clamp(130px, 15vw, 210px);
   height: auto;
   margin-bottom: -2px;
   pointer-events: none;
@@ -145,20 +147,46 @@
   color: var(--accent);
 }
 
-@media (max-width: 720px) {
-  .sitting {
-    width: 200px;
+/* ---------- Responsive ---------- */
+@media (min-width: 1100px) {
+  .followBody .socials {
+    flex-wrap: nowrap;
   }
-  .bottom {
-    padding-top: 40px;
-  }
+}
+
+@media (max-width: 900px) {
   .grid {
     grid-template-columns: 1fr 1fr;
+    gap: 36px 24px;
   }
   .brand {
     grid-column: 1 / -1;
   }
+}
+
+@media (max-width: 560px) {
+  .follow {
+    margin-top: 36px;
+  }
+  .followImg {
+    height: 170px;
+  }
+  .followBody {
+    margin-top: -26px;
+  }
+  .followTitle {
+    font-size: 24px;
+  }
+  .socialIcon {
+    width: 40px;
+    height: 40px;
+  }
+  .sitting {
+    width: 118px;
+  }
   .bottom {
     flex-direction: column;
+    margin-top: 130px;
+    padding-top: 28px;
   }
 }

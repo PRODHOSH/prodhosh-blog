@@ -209,6 +209,12 @@
   background: var(--surface);
   border: 1px solid var(--line);
 }
+.authorImg {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+}
 .authorName {
   font-weight: 800;
   font-size: 17px;

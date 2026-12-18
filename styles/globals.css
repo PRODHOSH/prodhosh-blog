@@ -302,3 +302,52 @@ button.chip:hover {
   scrollbar-width: thin;
   scrollbar-color: var(--line-strong) transparent;
 }
+
+
+/* Shared page header: copy on the left, clay Prodhosh on an orange disc on the right */
+.page-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  align-items: end;
+  gap: clamp(16px, 3vw, 48px);
+  margin-bottom: clamp(20px, 3vw, 36px);
+}
+.page-head-center {
+  align-items: center;
+}
+.page-head-art {
+  position: relative;
+  justify-self: end;
+  width: min(100%, 330px);
+  pointer-events: none;
+}
+.page-head-art::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: 8%;
+  width: 78%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: translateX(-50%);
+}
+.page-head-art img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 12px 16px rgba(11, 11, 11, 0.15));
+}
+@media (max-width: 760px) {
+  .page-head {
+    grid-template-columns: 1fr;
+  }
+  .page-head-art {
+    justify-self: center;
+    width: min(70%, 280px);
+    order: 2;
+  }
+}

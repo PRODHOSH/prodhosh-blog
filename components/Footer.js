@@ -15,15 +15,17 @@ export default function Footer() {
           </Link>
           <p className={styles.blurb}>{SITE.tagline}. Written and built by {SITE.author.name}.</p>
           <div className={styles.follow}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/img/follow-dev.webp"
-              alt="Prodhosh winking and pointing at the social links"
-              width="326"
-              height="620"
-              loading="lazy"
-              className={styles.followImg}
-            />
+            <div className={styles.followArt}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/img/follow-dev.webp"
+                alt="Prodhosh winking and pointing at the social links"
+                width="365"
+                height="620"
+                loading="lazy"
+                className={styles.followImg}
+              />
+            </div>
             <div className={styles.followBody}>
               <p className={styles.followTitle}>
                 Follow <span className={`serif ${styles.followAccent}`}>me</span>
@@ -73,8 +75,8 @@ export default function Footer() {
         <img
           src="/img/sit-dev.webp"
           alt=""
-          width="800"
-          height="586"
+          width="560"
+          height="723"
           loading="lazy"
           className={styles.sitting}
         />

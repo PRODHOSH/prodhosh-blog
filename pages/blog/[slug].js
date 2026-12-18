@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
+import Newsletter from "../../components/Newsletter";
 import SEO, { breadcrumbLd, personLd } from "../../components/SEO";
 import { isoDuration } from "../../lib/seo";
 import BlogCard from "../../components/BlogCard";
@@ -27,7 +28,7 @@ export async function getStaticProps({ params }) {
 export default function Post({ postData }) {
   const {
     slug, title, date, updated, tags, readingTime, contentHtml, excerpt, wordCount,
-    coverImage, seoTitle, description, keywords, images, toc, newer, older, related,
+    coverImage, shareImage, seoTitle, description, keywords, images, toc, newer, older, related,
   } = postData;
 
   const body = useRef(null);
@@ -35,7 +36,7 @@ export default function Post({ postData }) {
   const url = absUrl(path);
   const headline = seoTitle || title;
   // A custom cover is a finished design, so share it as is. Only posts without one get the generated card.
-  const image = coverImage ? absUrl(coverImage) : ogImageUrl({ title: headline, tags, date, readingTime });
+  const image = shareImage || coverImage ? absUrl(shareImage || coverImage) : ogImageUrl({ title: headline, tags, date, readingTime });
   const wasUpdated = updated && new Date(updated).getTime() - new Date(date).getTime() > 24 * 3600 * 1000;
 
   // Add a copy button to every code block.
@@ -191,8 +192,11 @@ export default function Post({ postData }) {
             <footer className={styles.postFooter}>
               <ShareBar url={url} title={title} />
 
+              <Newsletter />
+
               <div className={styles.authorCard}>
-                <span className={`${styles.avatar} ${styles.avatarLg}`}>P</span>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/icon.png" alt="" width="56" height="56" className={styles.authorImg} />
                 <div>
                   <p className={styles.authorName}>Written by {SITE.author.name}</p>
                   <p className={styles.authorBio}>

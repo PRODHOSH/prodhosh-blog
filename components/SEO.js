@@ -55,7 +55,7 @@ export default function SEO({
       <meta property="og:description" content={desc} />
       <meta property="og:image" content={img} />
       <meta property="og:image:secure_url" content={img} />
-      <meta property="og:image:type" content="image/png" />
+      <meta property="og:image:type" content={/\.jpe?g$/i.test(img) ? "image/jpeg" : /\.webp$/i.test(img) ? "image/webp" : "image/png"} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
       <meta property="og:image:alt" content={alt} />

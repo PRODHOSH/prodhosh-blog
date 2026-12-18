@@ -1,5 +1,6 @@
 import Link from "next/link";
 import SEO, { personLd, websiteLd } from "../components/SEO";
+import Newsletter from "../components/Newsletter";
 import BlogCard from "../components/BlogCard";
 import { getAllTags, getSortedPostsData } from "../lib/posts";
 import { SITE, absUrl, ids } from "../lib/site";
@@ -60,18 +61,19 @@ export default function Home({ allPosts, total, tags }) {
         </h1>
         <div className={styles.heroArt}>
           <span className={styles.disc} aria-hidden="true" />
+          <span className={styles.ground} aria-hidden="true" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/img/hero-dev.webp"
-            alt="3D illustration of Prodhosh coding on a MacBook with AirPods in"
-            width="1200"
-            height="1192"
+            alt="Clay illustration of Prodhosh typing on a laptop, leaning back with AirPods in"
+            width="1313"
+            height="939"
             fetchpriority="high"
             className={styles.heroImg}
           />
         </div>
         <p className={styles.heroSub}>
-          Full stack development, artificial intelligence, open source, and the honest story of shipping real software.
+          Full stack development, AI and open source, written for developers and students who want to build and ship real software.
         </p>
         <div className={styles.cta}>
           <Link href="/blog" className="main-button">
@@ -109,6 +111,10 @@ export default function Home({ allPosts, total, tags }) {
           </div>
         </section>
       )}
+
+      <section className={`container ${styles.section}`}>
+        <Newsletter variant="wide" title="Get new posts in your inbox" note="Honest write-ups on building and shipping software. One email per new article, no spam." />
+      </section>
 
       {tags.length > 0 && (
         <section className={`container ${styles.section}`} aria-labelledby="topics-h">

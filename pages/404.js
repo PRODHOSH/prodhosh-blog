@@ -13,10 +13,29 @@ export async function getStaticProps() {
     props: {
       latest: all.slice(0, 3),
       index: all.map((p) => ({ slug: p.slug, title: p.title })),
-      tags: (await getAllTags(all)).slice(0, 8),
+      tags: (await getAllTags(all)).map((t) => ({ name: t.name, slug: t.slug, count: t.count })),
     },
     revalidate: 600, // keep the suggested posts fresh
   };
+}
+
+// Closest topic to a mistyped /tags/... URL: a prefix match first, then the fewest edits.
+function suggestTag(path, tags) {
+  const m = /^\/tags\/([^/]+)/.exec(path);
+  if (!m) return null;
+  const q = m[1].toLowerCase();
+  if (q.length < 3) return null;
+  const dist = (a, b) => {
+    const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+    for (let j = 1; j <= b.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++)
+      for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    return d[a.length][b.length];
+  };
+  const best = tags
+    .map((t) => ({ t, score: t.slug.startsWith(q) || q.startsWith(t.slug) ? 0 : dist(q, t.slug) }))
+    .sort((x, y) => x.score - y.score || y.t.count - x.t.count)[0];
+  return best && best.score <= Math.max(2, Math.floor(q.length / 3)) ? best.t : null;
 }
 
 export default function Custom404({ latest, index, tags }) {
@@ -27,10 +46,11 @@ export default function Custom404({ latest, index, tags }) {
   // Runs in the browser, where the real (broken) URL is known.
   useEffect(() => {
     const path = decodeURIComponent(window.location.pathname);
-    setSuggestion(suggestPost(path, index));
+    const tag = suggestTag(path, tags);
+    setSuggestion(tag ? { href: `/tags/${tag.slug}`, title: `Topic: ${tag.name}` } : (() => { const p = suggestPost(path, index); return p ? { href: `/blog/${p.slug}`, title: p.title } : null; })());
     const last = path.split("/").filter(Boolean).pop() || "";
     setGuess(last.replace(/\.\w+$/, "").replace(/[-_]+/g, " ").trim());
-  }, [asPath, index]);
+  }, [asPath, index, tags]);
 
   return (
     <>
@@ -48,7 +68,7 @@ export default function Custom404({ latest, index, tags }) {
             </p>
 
             {suggestion && (
-              <Link href={`/blog/${suggestion.slug}`} className={styles.suggest}>
+              <Link href={suggestion.href} className={styles.suggest}>
                 <span className={styles.suggestLabel}>Did you mean</span>
                 <span className={styles.suggestTitle}>{suggestion.title}</span>
                 <span aria-hidden="true">→</span>
@@ -81,14 +101,11 @@ export default function Custom404({ latest, index, tags }) {
             </div>
           </div>
 
-          {/* "4 0 4" with the zero drawn as the site's orange ring */}
+          {/* The clay Prodhosh hunting through the topic shelf,  */}
           <div className={styles.art} aria-hidden="true">
-            <span>4</span>
-            <svg viewBox="0 0 100 100" className={styles.zero}>
-              <circle cx="50" cy="50" r="36" fill="none" stroke="var(--accent)" strokeWidth="20" />
-              <circle cx="50" cy="50" r="9" fill="var(--text)" />
-            </svg>
-            <span>4</span>
+            <span className={styles.disc} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/img/topics-dev.webp" alt="" width="900" height="828" />
           </div>
         </section>
 
@@ -111,7 +128,7 @@ export default function Custom404({ latest, index, tags }) {
               Browse by topic
             </h2>
             <div className={styles.topics}>
-              {tags.map((t) => (
+              {tags.slice(0, 8).map((t) => (
                 <Link key={t.slug} href={`/tags/${t.slug}`} className="chip">
                   {t.name}
                 </Link>

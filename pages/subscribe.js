@@ -1,5 +1,6 @@
 import { useState } from "react";
 import SEO, { breadcrumbLd } from "../components/SEO";
+import Newsletter from "../components/Newsletter";
 import { socials } from "../components/socials";
 import { SITE } from "../lib/site";
 import styles from "../styles/Subscribe.module.css";
@@ -37,7 +38,7 @@ export default function Subscribe() {
     <>
       <SEO
         title="Subscribe"
-        description={`Get new ${SITE.name} articles automatically. Follow with RSS in Feedly, Inoreader or any feed reader, or follow ${SITE.author.name} on social.`}
+        description={`Get new ${SITE.name} articles by email or RSS. Follow in Feedly, Inoreader or any feed reader, or follow ${SITE.author.name} on social.`}
         keywords={["subscribe", "RSS feed", "follow blog", "Feedly", "Inoreader", ...SITE.keywords.slice(0, 4)]}
         path="/subscribe"
         jsonLd={[
@@ -49,14 +50,34 @@ export default function Subscribe() {
       />
 
       <div className={`container ${styles.wrap}`}>
-        <p className={styles.eyebrow}>Follow along</p>
-        <h1 className={styles.title}>
-          Get new posts <span className="serif">automatically.</span>
-        </h1>
-        <p className={styles.lede}>
-          There&apos;s no newsletter to sign up for and no algorithm in the way. This blog has an RSS feed: add it to a
-          feed reader once, and every new article shows up there on its own.
-        </p>
+        <div className="page-head">
+          <div>
+            <p className={styles.eyebrow}>Follow along</p>
+            <h1 className={styles.title}>
+              Never miss <span className="serif">a post.</span>
+            </h1>
+            <p className={styles.lede}>
+              Get every new article by email, or add the RSS feed to your reader once and let it show up on its own.
+              No algorithm in the way.
+            </p>
+          </div>
+          <div className="page-head-art">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/img/subscribe-dev.webp"
+              alt="Clay Prodhosh waving next to a giant RSS icon"
+              width="900"
+              height="943"
+              fetchpriority="high"
+            />
+          </div>
+        </div>
+
+        <div className={styles.newsletter}>
+          <Newsletter title="Email me new posts" />
+        </div>
+
+        <h2 className={styles.orRss}>Prefer RSS?</h2>
 
         <section className={styles.card} aria-labelledby="url-h">
           <h2 id="url-h" className={styles.cardTitle}>

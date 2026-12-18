@@ -63,9 +63,9 @@ export default function Home({ allPosts, total, tags }) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/img/hero-dev.webp"
-            alt="A clay-style illustration of Prodhosh coding on a MacBook with AirPods in and sneakers on"
-            width="1400"
-            height="1003"
+            alt="3D illustration of Prodhosh coding on a MacBook with AirPods in"
+            width="1200"
+            height="1192"
             fetchpriority="high"
             className={styles.heroImg}
           />

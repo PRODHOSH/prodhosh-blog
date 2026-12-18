@@ -18,9 +18,9 @@ export default function Footer() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/img/follow-dev.webp"
-              alt="Clay-style Prodhosh winking and pointing at the social links"
-              width="602"
-              height="900"
+              alt="Prodhosh winking and pointing at the social links"
+              width="326"
+              height="620"
               loading="lazy"
               className={styles.followImg}
             />
@@ -73,8 +73,8 @@ export default function Footer() {
         <img
           src="/img/sit-dev.webp"
           alt=""
-          width="900"
-          height="687"
+          width="800"
+          height="586"
           loading="lazy"
           className={styles.sitting}
         />

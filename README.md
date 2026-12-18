@@ -4,7 +4,7 @@
 
 <p><em>My corner of the internet.</em></p>
 
-<img src="./public/img/hero-dev.webp" alt="Clay-style Prodhosh coding on a MacBook" width="520" />
+<img src="./public/img/hero-dev.webp" alt="Prodhosh coding on a MacBook" width="520" />
 
 <p>
   <img src="https://img.shields.io/badge/Next.js-14-000000?style=flat-square&logo=next.js&logoColor=white" />
@@ -26,7 +26,7 @@
 
 ## Why I built this
 
-<img align="right" src="./public/img/follow-dev.webp" alt="Clay-style Prodhosh pointing" width="150" />
+<img align="right" src="./public/img/follow-dev.webp" alt="Prodhosh pointing" width="150" />
 
 I have been active on Medium and a few other writing platforms for a while now. Over time I realized two things.
 
@@ -113,7 +113,7 @@ The blog shares its palette with [prodhosh.me](https://prodhosh.me) (warm peach,
 
 <div align="center">
 
-<img src="./public/img/sit-dev.webp" alt="Clay-style Prodhosh sitting with a laptop" width="300" />
+<img src="./public/img/sit-dev.webp" alt="Prodhosh sitting with a laptop" width="300" />
 
 </div>
 
